@@ -1,3 +1,5 @@
+![Terminal showing Apache and OpenSSL versions](img/01_check_apache_openssl.jpg)
+
 # Enabling HTTPS on Apache Server (Self-Signed Certificate)
 
 ## Task Overview
@@ -52,7 +54,7 @@ apache2 -v
 openssl version
 ```
 
-![img/01_check_apache_openssl.jpg](Terminal showing Apache and OpenSSL versions)
+![Terminal showing Apache and OpenSSL versions](img/01_check_apache_openssl.jpg)
 
 ### 3.2 Enable the SSL module
 
@@ -60,7 +62,7 @@ openssl version
 sudo a2enmod ssl
 ```
 
-![img/02_enable_ssl_module.jpg](Output of a2enmod ssl)
+![Output of a2enmod ssl](img/02_enable_ssl_module.jpg)
 
 ### 3.3 Create directory for the certificate and generate the self-signed certificate
 
@@ -76,7 +78,7 @@ sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 
 **Important:** Replace `YOURINITIALS` with the initials of your name (example: `DAW JPG`).
 
-![img/03_generate_certificate.jpg](Command and output of openssl req generating the certificate)
+![Command and output of openssl req generating the certificate](img/03_generate_certificate.jpg)
 
 ### 3.4 Verify the certificate content
 
@@ -91,7 +93,7 @@ Issuer: C = ES, ST = Granada, L = Granada, O = IES Francisco Ayala, OU = DAW YOU
 Subject: C = ES, ST = Granada, L = Granada, O = IES Francisco Ayala, OU = DAW YOURINITIALS, CN = web.daw.local
 ```
 
-![img/04_verify_certificate.jpg](openssl x509 output showing Issuer and Subject with the required data)
+![openssl x509 output showing Issuer and Subject with the required data](img/04_verify_certificate.jpg)
 
 ### 3.5 Configure the SSL VirtualHost
 
@@ -120,7 +122,7 @@ Make sure the following lines exist (or change them to match):
 
 Save and exit (`Ctrl+O`, `Enter`, `Ctrl+X` in nano).
 
-!![img/05_edit_ssl_vhost.jpg](nano editor showing the modified SSLCertificateFile and SSLCertificateKeyFile lines + ServerName)
+![nano editor showing the modified SSLCertificateFile and SSLCertificateKeyFile lines + ServerName](img/05_edit_ssl_vhost.jpg)
 
 ### 3.6 Enable the SSL site and test the configuration
 
@@ -131,7 +133,7 @@ sudo apache2ctl configtest
 
 You should see `Syntax OK`.
 
-![img/06_enable_site_and_configtest.jpg](Output of a2ensite and apache2ctl configtest)
+![Output of a2ensite and apache2ctl configtest](img/06_enable_site_and_configtest.jpg)
 
 ### 3.7 Restart Apache
 
@@ -141,7 +143,7 @@ sudo systemctl restart apache2
 sudo service apache2 restart
 ```
 
-![img/07_restart_apache.jpg](Output confirming Apache has been restarted)
+![Output confirming Apache has been restarted](img/07_restart_apache.jpg)
 
 ### 3.8 Quick test from the Linux terminal
 
@@ -153,7 +155,7 @@ curl -k -I https://web.daw.local
 
 You should receive an HTTP 200 response.
 
-![img/08_curl_test.jpg](curl -k output showing HTTP/1.1 200 OK)
+![curl -k output showing HTTP/1.1 200 OK](img/08_curl_test.jpg)
 
 ---
 
@@ -173,7 +175,7 @@ You should receive an HTTP 200 response.
 
 4. Save the file.
 
-![img/09_windows_hosts.jpg](Notepad showing the hosts file with the web.daw.local entry)
+![Notepad showing the hosts file with the web.daw.local entry](img/09_windows_hosts.jpg)
 
 ### 4.2 Open the site in a Windows browser
 
@@ -187,7 +189,7 @@ You should receive an HTTP 200 response.
 - The browser will show **“Not secure”** (or “No seguro”) in red next to the URL / lock icon.
 - Take a clear screenshot of the address bar and the warning.
 
-![img/10_browser_url_not_secure.jpg](Windows browser address bar showing https://web.daw.local and the red “Not secure” / “No seguro” warning)
+![Windows browser address bar showing https://web.daw.local and the red “Not secure” / “No seguro” warning](img/10_browser_url_not_secure.jpg)
 
 ### 4.3 View and capture the certificate details
 
@@ -200,7 +202,7 @@ You should receive an HTTP 200 response.
 
 **Required Screenshot 2 – Certificate details:**
 
-![img/11_certificate_details.jpg](Windows certificate details window showing Issued by: web.daw.local, Organization: IES Francisco Ayala, Organizational Unit: DAW YOURINITIALS)
+![Windows certificate details window showing Issued by: web.daw.local, Organization: IES Francisco Ayala, Organizational Unit: DAW YOURINITIALS](img/11_certificate_details.jpg)
 
 ---
 
@@ -220,4 +222,3 @@ You should receive an HTTP 200 response.
 - If the browser cannot reach the site: check firewall (`ufw allow 443`) and that the hosts file entry is correct.
 - If you see the default snakeoil certificate instead of yours: make sure you updated both `SSLCertificateFile` and `SSLCertificateKeyFile` and restarted Apache.
 - On Windows, always open the hosts file as Administrator, otherwise you cannot save changes.
-
