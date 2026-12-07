@@ -1,4 +1,3 @@
-![Terminal showing Apache and OpenSSL versions](img/01_check_apache_openssl.jpg)
 
 # Enabling HTTPS on Apache Server (Self-Signed Certificate)
 
